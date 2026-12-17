@@ -1,31 +1,31 @@
 <x-layouts.app title="Courses">
-<h1>Courses</h1>
+<header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><h1 class="text-2xl font-semibold text-gray-900">Courses</h1><p class="mt-1 text-sm text-gray-600">Browse and manage available courses.</p></div>
+<a href="{{ route('courses.create') }}" class="inline-flex justify-center rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Add Course</a></header>
 
 @if(session('success'))
-    <p style="color:green">{{ session('success') }}</p>
+    <p class="mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-green-700">{{ session('success') }}</p>
 @endif
 
-<a href="{{ route('courses.create') }}">Create Course</a>
-
-<div class="form-group">
-    <label for="course-search">Search Courses</label>
+<div class="mb-4 max-w-md">
+    <label for="course-search" class="mb-1 block text-sm font-medium text-gray-700">Search Courses</label>
 
     <input
         type="search"
         id="course-search"
         placeholder="Search by course name..."
+        class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
     >
 </div>
 
-<table border="1" cellpadding="10">
-    <thead>
+<div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm"><table class="w-full min-w-[600px] text-left text-sm">
+    <thead class="bg-gray-100 text-xs uppercase text-gray-600">
         <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Duration</th>
-            <th>Fee</th>
-            <th>Difficulty</th>
-            <th>Actions</th>
+            <th class="px-4 py-3 font-semibold">ID</th>
+            <th class="px-4 py-3 font-semibold">Name</th>
+            <th class="px-4 py-3 font-semibold">Duration</th>
+            <th class="px-4 py-3 font-semibold">Fee</th>
+            <th class="px-4 py-3 font-semibold">Difficulty</th>
+            <th class="px-4 py-3 font-semibold">Actions</th>
         </tr>
     </thead>
 
@@ -33,23 +33,23 @@
 
     @forelse($courses as $course)
 
-        <tr>
-            <td>{{ $course->id }}</td>
+        <tr class="border-b border-gray-100 hover:bg-gray-50">
+            <td class="whitespace-nowrap px-4 py-3">{{ $course->id }}</td>
 
-            <td>{{ $course->name }}</td>
+            <td class="whitespace-nowrap px-4 py-3">{{ $course->name }}</td>
 
-            <td>{{ $course->duration }}</td>
+            <td class="whitespace-nowrap px-4 py-3">{{ $course->duration }}</td>
 
-            <td>Rs. {{ number_format($course->fee, 2) }}</td>
+            <td class="whitespace-nowrap px-4 py-3">Rs. {{ number_format($course->fee, 2) }}</td>
 
-            <td>{{ $course->difficulty }}</td>
+            <td class="whitespace-nowrap px-4 py-3">{{ $course->difficulty }}</td>
 
-            <td>
-                <a href="{{ route('courses.show', $course->id) }}">
+            <td class="whitespace-nowrap px-4 py-3"><div class="flex items-center gap-3">
+                <a class="font-medium text-blue-700 hover:text-blue-900" href="{{ route('courses.show', $course->id) }}">
                     View
                 </a>
 
-                <a href="{{ route('courses.edit', $course->id) }}">
+                <a class="font-medium text-blue-700 hover:text-blue-900" href="{{ route('courses.edit', $course->id) }}">
                     Edit
                 </a>
 
@@ -62,23 +62,23 @@
                     @csrf
                     @method('DELETE')
 
-                    <button type="submit" class="btn">
+                    <button type="submit" class="cursor-pointer rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500">
                         Delete
                     </button>
-                </form>
+                </form></div>
             </td>
         </tr>
 
     @empty
 
-        <tr>
-            <td colspan="6">No courses found.</td>
+        <tr class="border-b border-gray-100">
+            <td colspan="6" class="px-4 py-6 text-center text-gray-500">No courses found.</td>
         </tr>
 
     @endforelse
 
 </tbody>
-</table>
+</table></div>
 <script>
 
 const searchInput = document.querySelector('#course-search');
@@ -181,25 +181,25 @@ function buildTableRow(course) {
         ?.getAttribute('content');
 
     return `
-        <tr>
+        <tr class="border-b border-gray-100 hover:bg-gray-50">
 
-            <td>${course.id}</td>
+            <td class="whitespace-nowrap px-4 py-3">${course.id}</td>
 
-            <td>${escapeHTML(course.name)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${escapeHTML(course.name)}</td>
 
-            <td>${course.duration}</td>
+            <td class="whitespace-nowrap px-4 py-3">${course.duration}</td>
 
-            <td>Rs. ${Number(course.fee).toFixed(2)}</td>
+            <td class="whitespace-nowrap px-4 py-3">Rs. ${Number(course.fee).toFixed(2)}</td>
 
-            <td>${escapeHTML(course.difficulty)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${escapeHTML(course.difficulty)}</td>
 
-            <td>
+            <td class="whitespace-nowrap px-4 py-3"><div class="flex items-center gap-3">
 
-                <a href="/courses/${course.id}">
+                <a class="font-medium text-blue-700 hover:text-blue-900" href="/courses/${course.id}">
                     View
                 </a>
 
-                <a href="/courses/${course.id}/edit">
+                <a class="font-medium text-blue-700 hover:text-blue-900" href="/courses/${course.id}/edit">
                     Edit
                 </a>
 
@@ -222,11 +222,11 @@ function buildTableRow(course) {
                         value="DELETE"
                     >
 
-                    <button type="submit" class="btn">
+                    <button type="submit" class="cursor-pointer rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500">
                         Delete
                     </button>
 
-                </form>
+                </form></div>
 
             </td>
 
